@@ -4,71 +4,219 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Braddock Industries</title>
-<meta name="description" content="Braddock Industries Limited builds software. Our businesses are Dynasics, revenue management for holiday lets and hotels, and ChordStreak, a piano practice app.">
+<meta name="description" content="Braddock Industries is Gerome Braddock's software company. Gerome runs Dynasics, revenue management for holiday lets and hotels, and ChordStreak, a piano practice app, and builds websites and booking systems for holiday rental companies, including Lanzarote Retreats and Lavastone Villas.">
+<meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-  :root { --bg: #f4f3ef; --text: #111; --muted: #66645f; --rule: #d6d3cb; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #111; --text: #eceae4; --muted: #8f8c85; --rule: #2e2d2a; }
+  :root {
+    --page: #F4EFEA; --ink: #241A1D; --muted: #6E6266; --line: #DCD2CD;
+    --cream: #FFFDFB;
+    --dynasics: #012F49; --chordstreak: #3A2C9C; --lr: #375459; --lavastone: #6B2237;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   }
-  body { background: var(--bg); color: var(--text); margin: 0;
-         font: 18px/1.55 "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; }
-  main { max-width: 700px; margin: 0 auto; padding: 96px 20px 40px; }
-  h1 { font-size: clamp(40px, 8vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -0.035em; margin: 0 0 24px; }
-  .intro { font-size: 22px; line-height: 1.4; margin: 0 0 72px; max-width: 560px; }
-  .venture { border-top: 1px solid var(--text); padding: 20px 0 36px; display: grid; grid-template-columns: 180px 1fr; gap: 8px 24px; }
-  .venture h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
-  .venture p { margin: 0 0 10px; }
-  .venture .meta { color: var(--muted); }
-  .appicon { display: block; width: 64px; height: 64px; border-radius: 15px; margin-bottom: 10px; }
-  .mark { border-radius: 0; }
-  @media (prefers-color-scheme: dark) { .mark { filter: brightness(0) invert(0.92); } }
-  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  .contact { border-top: 1px solid var(--text); padding-top: 20px; display: grid; grid-template-columns: 180px 1fr; gap: 8px 24px; }
-  .contact h2 { font-size: 22px; font-weight: 700; margin: 0; }
-  footer { margin-top: 96px; padding-top: 16px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; line-height: 1.5; }
-  footer p { margin: 0 0 4px; }
-  @media (max-width: 600px) {
-    main { padding-top: 64px; }
-    .venture, .contact { grid-template-columns: 1fr; }
+  @media (prefers-color-scheme: dark) {
+    :root { --page: #17110F; --ink: #F4EFEA; --muted: #A99DA0; --line: #3A2F31; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+  ::selection { background: var(--lavastone); color: var(--cream); }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; }
+  .wordmark { font: 500 19px/1 var(--serif); letter-spacing: -0.01em; text-decoration: none; }
+  .top nav a { font-size: 15px; font-weight: 500; text-decoration: none; padding: 12px 0; }
+  .top nav a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding: 72px 0 88px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+             color: var(--muted); margin: 0 0 28px; }
+  h1 { font: 400 clamp(44px, 7.4vw, 104px)/0.98 var(--serif); letter-spacing: -0.035em; margin: 0; max-width: 11ch; }
+  h1 em { font-style: italic; }
+  .lede { font: 400 clamp(21px, 2.3vw, 27px)/1.4 var(--serif); max-width: 34ch; margin: 36px 0 0; }
+  .strip { display: flex; gap: 0; margin-top: 56px; height: 6px; border-radius: 3px; overflow: hidden; max-width: 360px; }
+  .strip span { flex: 1; }
+
+  /* Sections */
+  .section { padding: 24px 0 72px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+                  border-top: 1px solid var(--ink); padding-top: 18px; margin-bottom: 28px; }
+  .section-head h2 { font: 400 clamp(28px, 3.2vw, 38px)/1.1 var(--serif); letter-spacing: -0.02em; margin: 0; }
+  .section-head p { margin: 0; color: var(--muted); font-size: 15px; text-align: right; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+  /* Brand cards: flat colour, each in its own brand */
+  .card { --c: var(--ink); position: relative; background: var(--c); color: var(--cream);
+          border-radius: 22px; padding: 32px 32px 30px; min-height: 380px;
+          display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+          transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px rgb(0 0 0 / .45); }
+  .card.dynasics    { --c: var(--dynasics); }
+  .card.chordstreak { --c: var(--chordstreak); }
+  .card.lr          { --c: var(--lr); }
+  .card.lavastone   { --c: var(--lavastone); }
+
+  /* Big faint logo in the corner, from each brand's own mark */
+  .card .ghost { position: absolute; right: -40px; bottom: -48px; width: 260px; height: 260px;
+                 opacity: .09; z-index: -1; pointer-events: none; object-fit: contain; }
+  .card .ghost.invert { filter: brightness(0) invert(1); opacity: .08; }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .icon { width: 56px; height: 56px; border-radius: 14px; display: block; }
+  .icon.mark { filter: brightness(0) invert(1); border-radius: 0; }
+  .icon.framed { box-shadow: 0 0 0 1px rgb(255 255 255 / .22); }
+  .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+         border: 1px solid rgb(255 253 251 / .35); border-radius: 999px; padding: 6px 12px; white-space: nowrap; }
+
+  .card h3 { font: 400 clamp(34px, 3.6vw, 46px)/1 var(--serif); letter-spacing: -0.025em; margin: 40px 0 14px; }
+  .card p { margin: 0; max-width: 46ch; color: rgb(255 253 251 / .86); }
+  .card .foot { margin-top: auto; padding-top: 28px; display: flex; flex-wrap: wrap; gap: 6px 22px;
+                font-size: 15px; font-weight: 500; }
+  .card .foot a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 0; }
+  .card .foot a::after { content: "→"; transition: transform .25s; }
+  .card .foot a:hover { text-decoration: underline; }
+  .card .foot a:hover::after { transform: translateX(4px); }
+  .card .foot .soon { padding: 10px 0; color: rgb(255 253 251 / .75); }
+
+  /* Contact */
+  .contact { border-top: 1px solid var(--ink); padding: 18px 0 0; }
+  .contact .label { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
+  .contact a { font: 400 clamp(28px, 5vw, 64px)/1.1 var(--serif); letter-spacing: -0.025em;
+               text-decoration-thickness: 1px; text-underline-offset: 8px; overflow-wrap: anywhere; }
+  .contact a:hover { color: var(--lavastone); }
+  @media (prefers-color-scheme: dark) { .contact a:hover { color: #E7A9B8; } }
+
+  footer { margin-top: 96px; padding: 20px 0 40px; border-top: 1px solid var(--line);
+           color: var(--muted); font-size: 14px; line-height: 1.55; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer p { margin: 0; }
+
+  /* Gentle entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+    .d1 { animation-delay: .08s; } .d2 { animation-delay: .16s; } .d3 { animation-delay: .24s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 20px; }
+    .hero { padding: 40px 0 64px; }
+    .card { padding: 26px 22px 22px; border-radius: 18px; }
+    .card h3 { margin-top: 32px; }
+    .section-head { flex-direction: column; gap: 4px; }
+    .section-head p { text-align: left; }
+    .tag { font-size: 11px; }
   }
 </style>
 </head>
 <body>
-<main>
-  <h1>Braddock Industries</h1>
-  <p class="intro">We build software that helps businesses price better and helps people learn music.</p>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="/" aria-label="Braddock Industries, home">B·I</a>
+    <nav><a href="#contact">Contact</a></nav>
+  </header>
 
-  <section class="venture">
-    <h2><img class="appicon mark" src="dynasics-icon.png" alt="">Dynasics</h2>
-    <div>
-      <p>Independent revenue management for holiday lets, hotels and large accommodation portfolios. Automated
-      dynamic pricing and managed pricing services that raise occupancy and revenue.</p>
-      <p class="meta"><a href="https://dynasics.com">dynasics.com</a></p>
-    </div>
-  </section>
+  <main>
+    <section class="hero">
+      <p class="eyebrow rise">Gerome Braddock</p>
+      <h1 class="rise d1">Braddock <em>Industries</em></h1>
+      <p class="lede rise d2">I build software that helps businesses price better and take bookings direct, and helps people learn music.</p>
+      <div class="strip rise d3" aria-hidden="true">
+        <span style="background:var(--dynasics)"></span><span style="background:var(--chordstreak)"></span><span style="background:var(--lr)"></span><span style="background:var(--lavastone)"></span>
+      </div>
+    </section>
 
-  <section class="venture">
-    <h2><img class="appicon" src="chordstreak-icon.png" alt="">ChordStreak</h2>
-    <div>
-      <p>A piano practice app for iPhone, iPad and Mac. You play along with scrolling music on a real piano, and
-      ChordStreak listens through the microphone, or connects to a MIDI keyboard, to check every note. It includes
-      lessons, songs, ear training and theory.</p>
-      <p class="meta">Coming soon to the App Store · <a href="/chordstreak/privacy/">Privacy policy</a></p>
-    </div>
-  </section>
+    <section class="section" aria-labelledby="ours">
+      <div class="section-head">
+        <h2 id="ours">My businesses</h2>
+        <p>Products I build and run</p>
+      </div>
+      <div class="grid">
+        <article class="card dynasics">
+          <img class="ghost invert" src="dynasics-icon.png" alt="">
+          <div class="card-top">
+            <img class="icon mark" src="dynasics-icon.png" alt="">
+            <span class="tag">Revenue management</span>
+          </div>
+          <h3>Dynasics</h3>
+          <p>Independent revenue management for holiday lets, hotels and large accommodation portfolios. Automated
+          dynamic pricing and managed pricing services that raise occupancy and revenue.</p>
+          <div class="foot"><a href="https://dynasics.com">dynasics.com</a></div>
+        </article>
 
-  <section class="contact">
-    <h2>Contact</h2>
-    <p><a href="mailto:gerome@braddock.industries">gerome@braddock.industries</a></p>
-  </section>
+        <article class="card chordstreak">
+          <img class="ghost" src="chordstreak-icon.png" alt="">
+          <div class="card-top">
+            <img class="icon framed" src="chordstreak-icon.png" alt="">
+            <span class="tag">iPhone · iPad · Mac</span>
+          </div>
+          <h3>ChordStreak</h3>
+          <p>A piano practice app. You play along with scrolling music on a real piano, and ChordStreak listens
+          through the microphone, or connects to a MIDI keyboard, to check every note. It includes lessons, songs,
+          ear training and theory.</p>
+          <div class="foot"><span class="soon">Coming soon to the App Store</span><a href="/chordstreak/privacy/">Privacy policy</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="clients">
+      <div class="section-head">
+        <h2 id="clients">Client work</h2>
+        <p>Websites and booking systems I build</p>
+      </div>
+      <div class="grid">
+        <article class="card lr">
+          <img class="ghost" src="lanzarote-retreats-icon.png" alt="">
+          <div class="card-top">
+            <img class="icon framed" src="lanzarote-retreats-icon.png" alt="">
+            <span class="tag">Website · Booking</span>
+          </div>
+          <h3>Lanzarote Retreats</h3>
+          <p>The website and direct booking system for a family-run holiday rental company on Lanzarote. I build and
+          run the WordPress site and its booking plugins: availability and checkout, guest extras, flight details,
+          CRM sync and analytics. I also built the API that feeds its bookings into Dynasics pricing.</p>
+          <div class="foot"><a href="https://lanzaroteretreats.com">lanzaroteretreats.com</a></div>
+        </article>
+
+        <article class="card lavastone">
+          <img class="ghost" src="lavastone-villas-icon.png" alt="">
+          <div class="card-top">
+            <img class="icon framed" src="lavastone-villas-icon.png" alt="">
+            <span class="tag">Website</span>
+          </div>
+          <h3>Lavastone Villas</h3>
+          <p>A new website for Lanzarote Retreats' premium villa brand. It is a fast, static site with villa pages,
+          search with a map, and live prices. Bookings run through the Lanzarote Retreats system under the Lavastone
+          brand, so both brands share one calendar and there are no double bookings.</p>
+          <div class="foot"><span class="soon">Launching soon</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="label">Contact</p>
+      <a href="mailto:gerome@braddock.industries">gerome@braddock.industries</a>
+    </section>
+  </main>
 
   <footer>
     <p>Braddock Industries Limited. Registered in England and Wales, company number 14909979.</p>
     <p>Registered office: Wadebridge House, 16 Wadebridge Square, Dorchester, DT1 3AQ.</p>
   </footer>
-</main>
+</div>
 </body>
 </html>
