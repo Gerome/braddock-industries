@@ -103,12 +103,7 @@
               border-bottom: 2px solid var(--ink);
               background: repeating-linear-gradient(to bottom, var(--bar) 0 4px, var(--ink) 4px 5px, var(--bar) 5px 6px);
               background-clip: content-box; padding: 6px 6px; }
-  .titlebar .box { position: absolute; left: 6px; top: 1px; width: 28px; height: 28px; padding: 0; margin: 0; border: 0; background: transparent; cursor: inherit; }
-  .titlebar .box::before { content: ""; position: absolute; left: 7px; top: 7px; width: 14px; height: 14px; background: var(--bar); border: 2px solid var(--ink); box-sizing: border-box; }
-  .titlebar .box:hover::before, .titlebar .box:focus-visible::before { background: var(--rainbow); }
-  .titlebar .box:focus-visible { outline: 2px dashed var(--ink); outline-offset: -2px; }
-  .win.folded .body { display: none; }
-  .win.folded .titlebar { border-bottom: 0; }
+  .titlebar .box { position: absolute; left: 13px; top: 8px; width: 14px; height: 14px; background: var(--bar); border: 2px solid var(--ink); }
   .titlebar span.t { font: 500 14px/1 var(--pixel); background: var(--bar); padding: 2px 12px; white-space: nowrap; }
 
   .body { position: relative; flex: 1; background: var(--c); color: var(--cream); padding: 30px 30px 26px; overflow: hidden; isolation: isolate;
@@ -208,7 +203,7 @@
       </div>
       <div class="grid">
         <article class="win dynasics" id="w-dynasics">
-          <div class="titlebar"><button class="box" type="button" aria-expanded="true"></button><span class="t">Revenue management</span></div>
+          <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t">Revenue management</span></div>
           <div class="body">
             <img class="ghost invert" src="dynasics-icon.png" alt="">
             <img class="icon mark" src="dynasics-icon.png" alt="">
@@ -220,7 +215,7 @@
         </article>
 
         <article class="win chordstreak" id="w-chordstreak">
-          <div class="titlebar"><button class="box" type="button" aria-expanded="true"></button><span class="t">iPhone · iPad · Mac</span></div>
+          <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t">iPhone · iPad · Mac</span></div>
           <div class="body">
             <img class="ghost" src="chordstreak-mark.svg" alt="">
             <img class="icon framed" src="chordstreak-icon.png" alt="">
@@ -241,7 +236,7 @@
       </div>
       <div class="grid">
         <article class="win lr" id="w-lr">
-          <div class="titlebar"><button class="box" type="button" aria-expanded="true"></button><span class="t">Website · Booking</span></div>
+          <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t">Website · Booking</span></div>
           <div class="body">
             <img class="ghost" src="lr-mark.png" alt="">
             <img class="icon framed" src="lanzarote-retreats-icon.png" alt="">
@@ -254,7 +249,7 @@
         </article>
 
         <article class="win lavastone" id="w-lavastone">
-          <div class="titlebar"><button class="box" type="button" aria-expanded="true"></button><span class="t">Website</span></div>
+          <div class="titlebar"><span class="box" aria-hidden="true"></span><span class="t">Website</span></div>
           <div class="body">
             <img class="ghost wide" src="lavastone-mark.svg" alt="">
             <img class="icon framed" src="lavastone-villas-icon.png" alt="">
@@ -299,14 +294,6 @@
   document.querySelectorAll('h1 .split').forEach(el => {
     const text = el.textContent; el.textContent = ''; el.setAttribute('aria-hidden', 'true');
     for (const c of text) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; el.appendChild(s); chars.push(s); }
-  });
-
-  // Close boxes fold a window up to its title bar and back
-  document.querySelectorAll('.win').forEach(w => {
-    const b = w.querySelector('.box'), name = w.querySelector('h3').textContent;
-    const label = () => b.setAttribute('aria-label', (w.classList.contains('folded') ? 'Unfold ' : 'Fold ') + name);
-    label();
-    b.addEventListener('click', () => { const f = w.classList.toggle('folded'); b.setAttribute('aria-expanded', String(!f)); label(); });
   });
 
   if (still || !fine) return;
